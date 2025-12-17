@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts Sorting Hat Quiz</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom, #1e1e1e, #2d0b3d);
+            color: #f0d58a;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ffd700;
+            text-shadow: 0 0 10px #aa00aa;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #aa00aa;
+        }
+        .question {
+            margin-bottom: 30px;
+            text-align: left;
+            font-size: 1.2em;
+        }
+        .options label {
+            display: block;
+            background: #333;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options label:hover {
+            background: #555;
+            transform: scale(1.02);
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.3);
+        }
+        button {
+            background: #aa00aa;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        button:hover {
+            background: #cc00cc;
+        }
+        #result {
+            margin-top: 40px;
+            font-size: 2em;
+            min-height: 100px;
+        }
+        .house-result {
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.8);
+        }
+        .gryffindor { border: 5px solid #ae0001; color: #ae0001; }
+        .hufflepuff { border: 5px solid #ecb939; color: #ecb939; }
+        .ravenclaw { border: 5px solid #0e1a40; color: #0e1a40; }
+        .slytherin { border: 5px solid #1a472a; color: #1a472a; }
+    </style>
+</head>
+<body>
+    <h1>The Sorting Hat</h1>
+    <p class="subtitle">Answer honestly... it can see into your very soul.</p>
+
+    <div class="quiz-container">
+        <form id="quiz">
+            <div class="question">
+                <p>1. You're walking through the Forbidden Forest and hear a cry for help. What do you do?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Rush in immediately to save whoever it is, danger or not.</label>
+                    <label><input type="radio" name="q1" value="b"> Approach cautiously but help if it's safe and fair.</label>
+                    <label><input type="radio" name="q1" value="c"> Observe from a distance first to understand the situation.</label>
+                    <label><input type="radio" name="q1" value="d"> Only help if it benefits you or someone you care about.</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. A friend cheats on an important exam and asks you to keep it secret. Your response?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Confront them bravely—cheating is wrong!</label>
+                    <label><input type="radio" name="q2" value="b"> Keep the secret; loyalty to friends comes first.</label>
+                    <label><input type="radio" name="q2" value="c"> Analyze why they cheated and suggest better ways next time.</label>
+                    <label><input type="radio" name="q2" value="d"> Use the information strategically later if needed.</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>3. Which quality do you value most in yourself?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Courage and bravery</label>
+                    <label><input type="radio" name="q3" value="b"> Kindness and hard work</label>
+                    <label><input type="radio" name="q3" value="c"> Intelligence and wit</label>
+                    <label><input type="radio" name="q3" value="d"> Ambition and resourcefulness</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>4. It's late at night in the common room. How are you spending your time?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Planning a daring adventure or prank.</label>
+                    <label><input type="radio" name="q4" value="b"> Helping younger students with homework or chatting with friends.</label>
+                    <label><input type="radio" name="q4" value="c"> Reading an advanced book or solving riddles.</label>
+                    <label><input type="radio" name="q4" value="d"> Networking and making plans for the future.</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>5. You find a lost wallet full of Galleons. No one is around. What do you do?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> Turn it in immediately—it's the right thing to do.</label>
+                    <label><input type="radio" name="q5" value="b"> Try to find the owner yourself; honesty matters.</label>
+                    <label><input type="radio" name="q5" value="c"> Wonder about the story behind it before deciding.</label>
+                    <label><input type="radio" name="q5" value="d"> Keep it if you can't find the owner quickly—finders keepers.</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>6. In a group project, things are going wrong. Your role?</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="a"> Take charge and lead everyone through the chaos.</label>
+                    <label><input type="radio" name="q6" value="b"> Work tirelessly to support the team and keep morale up.</label>
+                    <label><input type="radio" name="q6" value="c"> Come up with creative solutions and new ideas.</label>
+                    <label><input type="radio" name="q6" value="d"> Ensure you get credit for your contributions no matter what.</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>7. Which spell would you master first (beyond basics)?</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="a"> Expelliarmus (to defend bravely in duels)</label>
+                    <label><input type="radio" name="q7" value="b"> A healing spell like Episkey (to help others)</label>
+                    <label><input type="radio" name="q7" value="c"> Riddikulus (to outsmart fears cleverly)</label>
+                    <label><input type="radio" name="q7" value="d"> Confundus (to gain an advantage when needed)</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>8. Your biggest fear?</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="a"> Being seen as a coward</label>
+                    <label><input type="radio" name="q8" value="b"> Being excluded or unfair to others</label>
+                    <label><input type="radio" name="q8" value="c"> Ignorance or being ordinary</label>
+                    <label><input type="radio" name="q8" value="d"> Failure or mediocrity</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>9. A house-elf offers you a gift for freeing them. You...</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="a"> Refuse dramatically—slavery is wrong!</label>
+                    <label><input type="radio" name="q9" value="b"> Accept gratefully and become their friend.</label>
+                    <label><input type="radio" name="q9" value="c"> Ask questions about house-elf magic first.</label>
+                    <label><input type="radio" name="q9" value="d"> Accept and think how it could help your goals.</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>10. Where do you feel most at home?</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="a"> On an exciting Quidditch pitch or battlefield</label>
+                    <label><input type="radio" name="q10" value="b"> In a warm kitchen surrounded by friends</label>
+                    <label><input type="radio" name="q10" value="c"> In the library or a quiet tower</label>
+                    <label><input type="radio" name="q10" value="d"> In a grand, ambitious setting like the Ministry</label>
+                </div>
+            </div>
+
+            <button type="button" onclick="sortHouse()">Place the Sorting Hat on me!</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function sortHouse() {
+            const form = document.getElementById('quiz');
+            const answers = {};
+            let allAnswered = true;
+
+            for (let i = 1; i <= 10; i++) {
+                const selected = form.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                    break;
+                }
+                answers[`q${i}`] = selected.value;
+            }
+
+            if (!allAnswered) {
+                document.getElementById('result').innerHTML = '<p style="color:red;">Please answer all questions before sorting!</p>';
+                return;
+            }
+
+            // Count letters
+            let counts = { a: 0, b: 0, c: 0, d: 0 };
+            Object.values(answers).forEach(val => counts[val]++);
+
+            let maxCount = Math.max(...Object.values(counts));
+            let houses = [];
+            if (counts.a === maxCount) houses.push({name: "Gryffindor", color: "gryffindor", desc: "You value bravery, daring, nerve, and chivalry. Welcome to the house of the bold!"});
+            if (counts.b === maxCount) houses.push({name: "Hufflepuff", color: "hufflepuff", desc: "You are loyal, hardworking, patient, and kind. The most inclusive house welcomes you!"});
+            if (counts.c === maxCount) houses.push({name: "Ravenclaw", color: "ravenclaw", desc: "Intelligence, creativity, learning, and wit define you. Welcome to the house of the wise!"});
+            if (counts.d === maxCount) houses.push({name: "Slytherin", color: "slytherin", desc: "Ambition, cunning, leadership, and resourcefulness drive you. Greatness awaits in Slytherin!"});
+
+            let resultHTML = "";
+            if (houses.length > 1) {
+                resultHTML = `<p>You are a rare <strong>Hatstall</strong>! The Sorting Hat sees strong qualities of:</p>`;
+                houses.forEach(h => {
+                    resultHTML += `<div class="house-result ${h.color}"><strong>${h.name}</strong><br>${h.desc}</div><br>`;
+                });
+            } else {
+                const house = houses[0];
+                resultHTML = `<div class="house-result ${house.color}"><strong>${house.name}!</strong><br><br>${house.desc}</div>`;
+            }
+
+            document.getElementById('result').innerHTML = resultHTML;
+        }
+    </script>
+</body>
+</html>
